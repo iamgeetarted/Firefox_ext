@@ -1,0 +1,41 @@
+{
+  "manifest_version": 2,
+  "name": "Smart Video Controller",
+  "version": "1.0",
+  "description": "Automatically fullscreen videos, with optional controls for dimming and volume boost.",
+  "permissions": ["activeTab", "storage"],
+  "browser_action": {
+    "default_icon": "icon.png",
+    "default_popup": "popup.html",
+    "default_title": "Smart Video Controller"
+  },
+  "background": {
+    "scripts": ["background.js"],
+    "persistent": false
+  },
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "commands": {
+    "toggle-extension": {
+      "suggested_key": { "default": "Ctrl+Shift+E" },
+      "description": "Toggle the extension on/off"
+    },
+    "toggle-dim": {
+      "suggested_key": { "default": "Ctrl+Shift+D" },
+      "description": "Toggle dim screen"
+    },
+    "toggle-volume": {
+      "suggested_key": { "default": "Ctrl+Shift+V" },
+      "description": "Toggle volume boost"
+    }
+  },
+  "icons": {
+    "48": "icon.png"
+  }
+}
+
